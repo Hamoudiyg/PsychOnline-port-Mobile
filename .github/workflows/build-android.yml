@@ -50,11 +50,7 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |
-            platforms;android-36
-            build-tools;36.0.0
-            platform-tools
-            cmdline-tools;latest
+        packages: 'platforms;android-36 build-tools;36.0.0 platform-tools cmdline-tools;latest'
 
       # ---------- 4) NDK r27d ----------
       - name: Setup NDK r27d
