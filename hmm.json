@@ -37,8 +37,9 @@
     },
     {
       "name": "hxcpp",
-      "type": "haxelib",
-      "version": "4.3.2"
+      "type": "git",
+      "url": "https://github.com/HaxeFoundation/hxcpp",
+      "ref": "master"
     },
     {
       "name": "tjson",
@@ -163,6 +164,18 @@
       "name": "feathersui",
       "type": "haxelib",
       "version": "1.3.1"
+    },
+    {
+      "name": "extension-androidtools",
+      "type": "git",
+      "url": "https://github.com/MAJigsaw77/extension-androidtools",
+      "ref": "master"
+    },
+    {
+      "name": "extension-videoview",
+      "type": "git",
+      "url": "https://github.com/Joalor64/extension-videoview",
+      "ref": "master"
     }
   ]
 }

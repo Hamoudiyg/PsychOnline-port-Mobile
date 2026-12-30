@@ -17,6 +17,44 @@
 
 	<!--Minimum without FLX_NO_GAMEPAD: 11.8, without FLX_NO_NATIVE_CURSOR: 11.2-->
 	<set value="11.8" name="SWF_VERSION"/>
+
+	<!-- ________________________ Android Configuration ________________________ -->
+    <section if="android">
+
+    <!-- ===== 1) إعدادات SDK ===== -->
+    <!-- Android 16 (API 36) مع حد أدنى Android 7 (API 24) -->
+    <android target-sdk-version="36" min-sdk-version="24" install-location="auto" />
+
+    <!-- ===== 2) مكتبات Android (تخزين + تحكم + فيديو) ===== -->
+    <haxelib name="extension-androidtools" if="android" />
+    <haxelib name="extension-videoview" if="android" />
+
+    <!-- ===== 3) الأذونات ===== -->
+    <!-- الإنترنت (Psych Online يحتاج اتصالاً) -->
+    <uses-permission name="android.permission.INTERNET" />
+    <uses-permission name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- التخزين: للوصول إلى Android/media/boo.sniro.psychonline -->
+    <uses-permission name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+
+    <!-- أذونات إضافية قد تحتاجها للتحكم/الاهتزاز -->
+    <uses-permission name="android.permission.VIBRATE" />
+    <uses-permission name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- ===== 4) إعدادات النافذة (Landscape + Fullscreen) ===== -->
+    <window width="0" height="0" if="mobile"
+            fullscreen="true" orientation="landscape" resizable="false" />
+
+    <!-- ===== 5) تجنب مشاكل away3d على Android (اختياري) ===== -->
+    <!-- إذا كنت لا تستخدم away3d فعلياً على Android، أضف unless="android" -->
+    <!-- في قسم المكتبات أعلاه: <haxelib name="away3d" unless="android" /> -->
+
+	<config:android target-sdk-version="36"
+                gradle-version="8.11.1"
+                gradle-plugin="8.9.1" />
+
+    </section>
 	
 	<!-- ______________________ PSYCH ENGINE CUSTOMIZATION ______________________ -->
 
@@ -124,6 +162,8 @@
 		<haxelib version="git" url="https://github.com/FunkinCrew/funkVis" ref="1966f8fbbbc509ed90d4b520f3c49c084fc92fd6" name="funkin.vis"/>
 		<haxelib version="1.3.1" name="feathersui"/>
 		<haxelib version="0.0.12" name="grig.midi"/>
+		<haxelib name="extension-androidtools" if="android" />
+        <haxelib name="extension-videoview" if="android" />
 	</section>
 
 	<section if="VIDEOS_ALLOWED">
